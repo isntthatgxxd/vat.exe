@@ -1,0 +1,178 @@
+---
+import { withBase } from '../lib/urls';
+---
+
+<section
+	id="cookie-consent"
+	class="cookie-consent"
+	role="dialog"
+	aria-labelledby="cookie-consent-title"
+	aria-describedby="cookie-consent-description cookie-consent-status"
+	inert
+>
+	<header>
+		<h2 id="cookie-consent-title">쿠키 사용 안내</h2>
+		<button class="cookie-close" type="button" data-cookie-close aria-label="닫기">×</button>
+	</header>
+	<p id="cookie-consent-description">본 블로그는 더 나은 콘텐츠와 이용 경험을 제공하기 위해 Google Analytics의 분석용 쿠키를 사용하고자 합니다. 분석용 쿠키 사용을 허용하시겠습니까?</p>
+	<p id="cookie-consent-status" role="status" hidden>설정을 저장할 수 없어 데이터 수집이 차단되어 있습니다.</p>
+	<div class="cookie-actions">
+		<button type="button" data-cookie-choice="denied">거부</button>
+		<button type="button" data-cookie-choice="granted">허용</button>
+	</div>
+	<a href={withBase('/privacy/')}>개인정보 처리방침</a>
+</section>
+
+<script>
+	import { setupCookieConsent } from '../lib/cookie-consent';
+	setupCookieConsent();
+</script>
+
+<style>
+	.cookie-consent {
+		position: fixed;
+		z-index: 25;
+		inset: auto 24px 24px auto;
+		width: min(320px, calc(100% - 48px));
+		max-height: calc(100vh - 48px);
+		max-height: calc(100dvh - 48px);
+		overflow: auto;
+		overscroll-behavior: contain;
+		padding: 16px;
+		border: 1px solid var(--color-border);
+		border-radius: 16px;
+		background: #fff;
+		color: var(--color-primary-text);
+		box-shadow: 0 8px 24px rgb(0 0 0 / 12%);
+		font-size: var(--dil-text-sm-size);
+		line-height: var(--dil-text-sm-line-height);
+		overflow-wrap: anywhere;
+		opacity: 0;
+		visibility: hidden;
+		transform: translateY(16px);
+		transition: opacity 180ms ease, transform 180ms ease, visibility 0s linear 180ms;
+	}
+
+	.cookie-consent.is-open {
+		opacity: 1;
+		visibility: visible;
+		transform: translateY(0);
+		transition-delay: 0s;
+	}
+
+	.cookie-consent header {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: 8px;
+	}
+
+	.cookie-consent h2 {
+		margin: 0;
+		font-size: var(--font-heading-lg-size);
+		line-height: var(--font-heading-lg-line-height);
+	}
+
+	.cookie-consent p {
+		margin: 8px 0;
+	}
+
+	.cookie-consent a,
+	#cookie-consent-status {
+		color: var(--color-secondary-text);
+	}
+
+	.cookie-consent a {
+		display: block;
+		width: fit-content;
+		max-width: 100%;
+		margin: 16px auto 0;
+		text-align: center;
+		text-decoration: underline;
+		text-underline-offset: 3px;
+	}
+
+	.cookie-consent a:hover {
+		color: var(--color-accent-hover);
+	}
+
+	.cookie-consent button {
+		color: inherit;
+		font: inherit;
+		cursor: pointer;
+	}
+
+	.cookie-close {
+		flex: 0 0 36px;
+		min-height: 36px;
+		border: 0;
+		border-radius: 8px;
+		background: transparent;
+	}
+
+	.cookie-actions {
+		display: grid;
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		width: min(100%, 240px);
+		gap: 10px;
+		margin: 16px auto 0;
+		text-align: center;
+	}
+
+	.cookie-actions button {
+		min-height: 44px;
+		padding: 6px;
+		border: 1px solid var(--color-border);
+		border-radius: 8px;
+		background: var(--color-surface);
+		font-weight: 600;
+	}
+
+	.cookie-consent button:hover {
+		background: var(--color-subtle-surface);
+	}
+
+	.cookie-actions button[data-cookie-choice='granted'] {
+		border-color: var(--color-accent);
+		background: var(--color-accent);
+		color: #fff;
+	}
+
+	.cookie-actions button[data-cookie-choice='granted']:hover {
+		border-color: var(--color-accent-hover);
+		background: var(--color-accent-hover);
+	}
+
+	.cookie-consent :is(button, a):focus-visible {
+		outline: 2px solid var(--color-accent);
+		outline-offset: 2px;
+	}
+
+	@media (max-width: 1023px) {
+		.cookie-consent {
+			inset: calc(var(--site-header-height) + 20px) 0 auto;
+			width: min(440px, calc(100% - 40px));
+			max-height: max(0px, calc(100vh - var(--site-header-height) - 116px - env(safe-area-inset-bottom, 0px)));
+			max-height: max(0px, calc(100dvh - var(--site-header-height) - 116px - env(safe-area-inset-bottom, 0px)));
+			margin-inline: auto;
+			transform: translateY(-16px);
+		}
+	}
+
+	@media (max-width: 640px) {
+		.cookie-consent {
+			inset: calc(var(--site-header-height) + 16px + env(safe-area-inset-top, 0px))
+				calc(16px + env(safe-area-inset-right, 0px))
+				auto calc(16px + env(safe-area-inset-left, 0px));
+			width: auto;
+			max-height: max(0px, calc(100vh - var(--site-header-height) - 112px - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px)));
+			max-height: max(0px, calc(100dvh - var(--site-header-height) - 112px - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px)));
+		}
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		.cookie-consent {
+			transition: none;
+		}
+	}
+</style>

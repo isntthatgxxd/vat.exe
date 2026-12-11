@@ -23,6 +23,7 @@ export const GET: APIRoute = async () => {
 	const publicPaths = [
 		'/',
 		'/posts/',
+		'/privacy/',
 		'/knowledge/',
 		...categoryNames.map(categoryPath),
 		'/projects/',

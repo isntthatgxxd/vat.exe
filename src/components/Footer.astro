@@ -1,4 +1,6 @@
 ---
+import { withBase } from '../lib/urls';
+
 interface Props {
 	hasFloatingNavigation?: boolean;
 }
@@ -10,6 +12,9 @@ const currentYear = new Date().getFullYear();
 <footer class:list={['site-footer', { 'has-floating-navigation': hasFloatingNavigation }]}>
 	<div class="footer-inner">
 		<p>© {currentYear} 통 속의 뇌. All rights reserved.</p>
+		<nav aria-label="개인정보">
+			<a href={withBase('/privacy/')}>개인정보 처리방침</a>
+		</nav>
 	</div>
 </footer>
 
@@ -27,6 +32,20 @@ const currentYear = new Date().getFullYear();
 		color: var(--color-secondary-text);
 		font-size: var(--dil-text-xs-size);
 		line-height: var(--dil-text-xs-line-height);
+	}
+
+	.footer-inner,
+	.footer-inner nav {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: baseline;
+		gap: 4px 16px;
+	}
+
+	.footer-inner nav a {
+		color: inherit;
+		text-decoration: underline;
+		text-underline-offset: 3px;
 	}
 
 	.footer-inner p {

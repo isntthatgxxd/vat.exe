@@ -1,10 +1,12 @@
 ---
 interface Props {
 	floatingNavigation?: boolean;
+	standalone?: boolean;
+	standaloneToc?: boolean;
 }
-const { floatingNavigation } = Astro.props;
+const { floatingNavigation, standalone, standaloneToc } = Astro.props;
 ---
-<div class:list={['reading-layout', { 'has-post-navigation': floatingNavigation, 'has-toc': Astro.slots.has('toc') }]}>
+<div class:list={['reading-layout', { 'has-post-navigation': floatingNavigation, 'has-toc': standalone ? standaloneToc : Astro.slots.has('toc'), 'is-standalone': standalone }]}>
 	<slot name="sidebar" />
 	<slot />
 	<slot name="toc" />
@@ -27,6 +29,12 @@ const { floatingNavigation } = Astro.props;
 		grid-template-areas: 'topics article toc';
 	}
 
+	.reading-layout.is-standalone {
+		width: min(100% - 32px, 820px);
+		grid-template-columns: minmax(0, 1fr);
+		grid-template-areas: 'article';
+	}
+
 	.reading-layout.has-post-navigation {
 		padding-bottom: calc(120px + env(safe-area-inset-bottom, 0px));
 	}
@@ -39,6 +47,12 @@ const { floatingNavigation } = Astro.props;
 	.reading-layout > .toc-sidebar { grid-area: toc; }
 
 	@media (min-width: 1024px) {
+		.reading-layout.is-standalone.has-toc {
+			width: min(100% - 64px, 1036px);
+			grid-template-columns: minmax(0, 820px) minmax(0, 184px);
+			grid-template-areas: 'article toc';
+		}
+
 		html.with-knowledge-nav .reading-layout {
 			--knowledge-sidebar-width: clamp(170px, 16vw, 230px);
 			width: 100%;
@@ -71,6 +85,7 @@ const { floatingNavigation } = Astro.props;
 			padding-top: 24px;
 		}
 		.reading-layout.has-toc { grid-template-areas: 'topics' 'article' 'toc'; }
+		.reading-layout.is-standalone.has-toc { grid-template-areas: 'article' 'toc'; }
 		html.with-knowledge-nav .reading-layout > .document-sidebar {
 			margin-bottom: 8px;
 		}

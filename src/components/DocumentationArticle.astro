@@ -32,6 +32,7 @@ interface Props {
 	postId?: string;
 	seriesTitle?: string;
 	categoryLanding?: boolean;
+	standalone?: boolean;
 	previous?: PostLink;
 	next?: PostLink;
 }
@@ -49,6 +50,7 @@ const {
 	postId,
 	seriesTitle,
 	categoryLanding = false,
+	standalone = false,
 	previous,
 	next,
 } = Astro.props;
@@ -149,10 +151,10 @@ const retryExample = `async function withRetry<T>(
 	activeCategory={isPost ? category : undefined}
 	noindex={noindex}
 	articleMetadata={articleMetadata}
-	floatingNavigation={isPost}
+	floatingNavigation={isPost && !standalone}
 >
-	<DocumentFrame floatingNavigation={isPost}>
-		{isPost && <KnowledgeSidebar slot="sidebar" postId={postId} />}
+	<DocumentFrame floatingNavigation={isPost && !standalone} standalone={standalone} standaloneToc={standalone && hasTableOfContents}>
+		{isPost && !standalone && <KnowledgeSidebar slot="sidebar" postId={postId} />}
 		{!isPost && (
 			<aside slot="sidebar" class="topic-sidebar" aria-label="문서 주제 탐색">
 				<details class="topic-menu">
@@ -172,7 +174,7 @@ const retryExample = `async function withRetry<T>(
 		)}
 
 		<main id="main-content" class="article-column">
-			<nav class="breadcrumbs" aria-label="현재 위치">
+			{!standalone && <nav class="breadcrumbs" aria-label="현재 위치">
 				<a href={withBase('/')}>통 속의 뇌</a>
 				<span aria-hidden="true">/</span>
 				<a
@@ -186,11 +188,11 @@ const retryExample = `async function withRetry<T>(
 				</a>
 				<span aria-hidden="true">/</span>
 				<span aria-current="page">{isPost ? title : '비동기 처리'}</span>
-			</nav>
+			</nav>}
 
 			<article>
 				{
-					isPost ? (
+					standalone ? <header class="article-header post-header"><h1>{title}</h1></header> : isPost ? (
 						<header class="article-header post-header">
 							<p class="eyebrow" id="article-category">
 								{category}{seriesTitle && <> <span aria-hidden="true">·</span> {seriesTitle}</>}
@@ -521,7 +523,7 @@ const retryExample = `async function withRetry<T>(
 			});
 		});
 	</script>
-	{isPost && <PostFloatingNavigation previous={previous} next={next} />}
+	{isPost && !standalone && <PostFloatingNavigation previous={previous} next={next} />}
 </DocumentationLayout>
 
 <style is:global>

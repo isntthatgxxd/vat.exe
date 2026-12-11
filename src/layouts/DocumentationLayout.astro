@@ -1,6 +1,7 @@
 ---
 import '../styles/typography.css';
 import Footer from '../components/Footer.astro';
+import CookieConsent from '../components/CookieConsent.astro';
 import KnowledgeDropdown from '../components/KnowledgeDropdown.astro';
 import { categoryNames, categoryPath, type CategoryName } from '../lib/categories';
 import { withBase } from '../lib/urls';
@@ -169,6 +170,7 @@ const hasFloatingNavigation = /^\/posts\/[^/]+\/?$/.test(pathname) ||
 			<slot />
 		</div>
 		<Footer hasFloatingNavigation={hasFloatingNavigation} />
+		{!noindex && <CookieConsent />}
 		<script>
 			type BackgroundState = {
 				element: HTMLElement;

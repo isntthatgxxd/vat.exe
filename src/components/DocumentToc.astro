@@ -13,6 +13,39 @@ const headings = Astro.props.headings.filter(({ depth }) => depth === 2);
 	</aside>
 )}
 
+<script>
+	for (const toc of document.querySelectorAll('.document-toc')) {
+		const sections = [...toc.querySelectorAll<HTMLAnchorElement>('a')].flatMap((link) => {
+			const id = link.getAttribute('href')?.slice(1);
+			const heading = id ? document.getElementById(id) : null;
+			return heading ? [{ link, heading }] : [];
+		});
+		let frame = 0;
+		function updateActiveHeading() {
+			frame = 0;
+			const scrollPadding = parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0;
+			let active = sections[0]?.link;
+			for (const { link, heading } of sections) {
+				if (heading.getBoundingClientRect().top > scrollPadding + 16) break;
+				active = link;
+			}
+			if (window.scrollY > 0 && window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2) {
+				active = sections.at(-1)?.link;
+			}
+			for (const { link } of sections) {
+				if (link === active) link.setAttribute('aria-current', 'location');
+				else link.removeAttribute('aria-current');
+			}
+		}
+		function scheduleUpdate() {
+			if (!frame) frame = requestAnimationFrame(updateActiveHeading);
+		}
+		window.addEventListener('scroll', scheduleUpdate, { passive: true });
+		window.addEventListener('resize', scheduleUpdate);
+		updateActiveHeading();
+	}
+</script>
+
 <style>
 	nav {
 		position: sticky;
@@ -38,7 +71,10 @@ const headings = Astro.props.headings.filter(({ depth }) => depth === 2);
 		font-size: var(--dil-text-sm-size);
 		line-height: var(--dil-text-sm-line-height);
 	}
-	a:hover { color: var(--color-accent-hover); }
+	a:hover,
+	a[aria-current='location'] { color: var(--color-accent-hover); }
+	a[aria-current='location'] { font-weight: 650; }
+
 	@media (max-width: 1023px) {
 		nav {
 			position: static;

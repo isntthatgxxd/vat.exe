@@ -1,0 +1,35 @@
+---
+import DocumentationArticle from '../components/DocumentationArticle.astro';
+import { Content, frontmatter, getHeadings } from '../content/privacy.md';
+---
+
+<DocumentationArticle
+	title={frontmatter.title}
+	description={frontmatter.description}
+	headings={getHeadings()}
+	standalone
+>
+	<Content />
+</DocumentationArticle>
+
+<style>
+	:global(.article-body [data-cookie-settings-open]) {
+		min-height: 44px;
+		padding: 6px 16px;
+		border: 1px solid var(--color-border);
+		border-radius: 8px;
+		background: var(--color-surface);
+		color: var(--color-primary-text);
+		font: inherit;
+		cursor: pointer;
+	}
+
+	:global(.article-body [data-cookie-settings-open]:hover) {
+		background: var(--color-subtle-surface);
+	}
+
+	:global(.article-body [data-cookie-settings-open]:focus-visible) {
+		outline: 2px solid var(--color-accent);
+		outline-offset: 2px;
+	}
+</style>
