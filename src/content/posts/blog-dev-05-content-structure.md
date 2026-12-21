@@ -342,10 +342,10 @@ AI를 이용해 콘텐츠를 작성하거나 개발을 진행할 때도 필요�
 
 ## 참고 자료
 
-- [블로그 정보 구조 개편 커밋](https://github.com/jiaaahnhwang/vat.exe/commit/5d4f1c1331bbda21b6b6254490c153629cc74789)
-- [Astro 콘텐츠 컬렉션 설정](https://github.com/jiaaahnhwang/vat.exe/blob/main/src/content.config.ts)
-- [카테고리 관리](https://github.com/jiaaahnhwang/vat.exe/blob/main/src/lib/categories.ts)
-- [시리즈 및 게시글 관리](https://github.com/jiaaahnhwang/vat.exe/blob/main/src/lib/posts.ts)
+- [Nielsen Norman Group - Information Architecture vs. Sitemaps](https://www.nngroup.com/articles/information-architecture-sitemaps/)
+- [Astro - Content Collections](https://docs.astro.build/en/guides/content-collections/)
+- [Astro - Markdown in Astro](https://docs.astro.build/en/guides/markdown-content/)
+- [Astro - Routing](https://docs.astro.build/en/guides/routing/)
 
 <br />
 <br />
