@@ -77,7 +77,7 @@ export function setupCookieConsent() {
 
 	const analytics = window as AnalyticsWindow;
 	const { origin, pathname } = window.location;
-	const publicSite = import.meta.env.PROD && origin === 'https://isnt-that-gxxd.github.io' &&
+	const publicSite = import.meta.env.PROD && origin === new URL(import.meta.env.SITE).origin &&
 		(pathname === blogPath || pathname.startsWith(`${blogPath}/`));
 	let container: HTMLScriptElement | undefined;
 	let preference: Preference | null = null;
