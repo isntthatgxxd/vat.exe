@@ -1,7 +1,7 @@
-// Keep disabled until the blog’s privacy and consent procedures are ready.
-const analyticsEnabled = false;
+// Analytics runs only with valid consent on the public site.
+const analyticsEnabled = true;
 // Increment when a change requires visitors to consent again.
-const policyVersion = 1;
+const policyVersion = 2;
 const dismissedKey = 'vat.exe:cookie-notice-dismissed';
 const storageCheckKey = 'vat.exe:analytics-storage-check';
 const consentKey = 'vat.exe:analytics-consent';
