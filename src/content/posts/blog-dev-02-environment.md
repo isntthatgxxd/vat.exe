@@ -375,7 +375,7 @@ http://localhost:4321/
 현재 블로그의 공개 주소는 다음과 같다.
 
 ```text
-https://jiaaahnhwang.github.io/vat.exe/
+https://isntthatgxxd.github.io/vat.exe/
 ```
 
 로컬에서 코드를 수정했다고 해서 위 주소의 웹사이트가 바로 변경되는 것은 아니다.
