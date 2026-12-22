@@ -194,10 +194,10 @@ src/pages/
 실제 블로그는 GitHub Pages의 `/vat.exe/` 하위 경로에 배포되어 있으므로 공개 URL에는 해당 경로가 추가된다.
 
 ```text
-https://jiaaahnhwang.github.io/vat.exe/
-https://jiaaahnhwang.github.io/vat.exe/posts/
-https://jiaaahnhwang.github.io/vat.exe/knowledge/
-https://jiaaahnhwang.github.io/vat.exe/projects/
+https://isntthatgxxd.github.io/vat.exe/
+https://isntthatgxxd.github.io/vat.exe/posts/
+https://isntthatgxxd.github.io/vat.exe/knowledge/
+https://isntthatgxxd.github.io/vat.exe/projects/
 ```
 
 ### 정적 라우팅(Static Routing)
