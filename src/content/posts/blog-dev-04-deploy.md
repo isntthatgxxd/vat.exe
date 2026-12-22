@@ -141,7 +141,7 @@ GitHub Pages는 정적 웹사이트를 제공하는 서비스이므로 자체적
 personal-tech-blog/
 
 GitHub 저장소
-jiaaahnhwang/vat.exe
+isntthatgxxd/vat.exe
 ```
 
 GitHub Pages의 기본 URL은 사이트 유형에 따라 달라진다.
@@ -154,7 +154,7 @@ GitHub Pages의 기본 URL은 사이트 유형에 따라 달라진다.
 현재 블로그는 프로젝트 사이트에 해당하므로 저장소 이름이 URL의 하위 경로에 포함된다.
 
 ```text
-https://jiaaahnhwang.github.io/vat.exe/
+https://isntthatgxxd.github.io/vat.exe/
 ```
 
 이러한 URL 구조는 이후 Astro의 페이지 이동 경로, 이미지 경로, 검색엔진 최적화 설정에도 영향을 준다.
@@ -167,7 +167,7 @@ https://jiaaahnhwang.github.io/vat.exe/
 import { defineConfig } from 'astro/config';
 
 export default defineConfig({
-  site: 'https://jiaaahnhwang.github.io',
+  site: 'https://isntthatgxxd.github.io',
   base: '/vat.exe',
 
   markdown: {
@@ -190,13 +190,13 @@ export default defineConfig({
 
 ```text
 site
-https://jiaaahnhwang.github.io
+https://isntthatgxxd.github.io
 
 base
 /vat.exe
 
 공개 URL
-https://jiaaahnhwang.github.io/vat.exe/
+https://isntthatgxxd.github.io/vat.exe/
 ```
 
 ### Base Path를 고려한 링크 관리
@@ -212,13 +212,13 @@ https://jiaaahnhwang.github.io/vat.exe/
 브라우저는 이 링크를 도메인의 최상위 경로를 기준으로 해석한다.
 
 ```text
-https://jiaaahnhwang.github.io/posts/
+https://isntthatgxxd.github.io/posts/
 ```
 
 하지만 실제 블로그의 게시글 목록 주소는 다음과 같다.
 
 ```text
-https://jiaaahnhwang.github.io/vat.exe/posts/
+https://isntthatgxxd.github.io/vat.exe/posts/
 ```
 
 기본 경로가 누락되면 정상적으로 생성된 페이지가 존재하더라도 올바른 위치에 접근하지 못할 수 있다.
