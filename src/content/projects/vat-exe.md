@@ -4,8 +4,8 @@ description: AI와 개발을 배우며 정리한 내용을 공개하는 개인 �
 status: live
 techStack: [Astro, TypeScript, Markdown, GitHub Pages]
 links:
-  site: https://jiaaahnhwang.github.io/vat.exe/
-  repository: https://github.com/jiaaahnhwang/vat.exe
+  site: https://isntthatgxxd.github.io/vat.exe/
+  repository: https://github.com/isntthatgxxd/vat.exe
 relatedSeries: blog-development
 featured: true
 draft: false
